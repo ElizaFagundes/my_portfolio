@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elizabeth Ribeiro — Portfólio</title>
+<link href="https://googleapis.com" rel="stylesheet"/>
+<style>
+  :root {
+    --bg-deep: #0D0B14;
+    --bg-card: #13101f;
+    --purple-primary: #7C3AED;
+    --purple-glow: #A855F7;
+    --purple-muted: #2D1B69;
+    --purple-border: rgba(124,58,237,0.3);
+    --accent: #E879F9;
+    --text-main: #F1F0F5;
+    --text-muted: #9D8FBB;
+    --glass: rgba(45,27,105,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 6vw;
+    background: rgba(13,11,20,0.7);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--purple-border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    background: linear-gradient(135deg, var(--purple-glow), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 6vw;
+    z-index: 1;
+  }
+
+  .hero-content {
+    max-width: 700px;
+    margin-top: 60px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(232,121,249,0.3);
+    border-radius: 100px;
+    background: rgba(232,121,249,0.06);
+  }
+
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name .first { color: var(--text-main); }
+  .hero-name .last {
+    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-role span { color: var(--purple-glow); font-weight: 600; }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, var(--purple-primary), var(--purple-glow));
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 0 24px rgba(124,58,237,0.4);
+  }
+
+  section { position: relative; z-index: 1; padding: 6rem 6vw; }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  @media(min-width: 768px) {
+    .sobre-grid { grid-template-columns: 1fr 1.5fr; }
+  }
+
+  .sobre-avatar-wrap { display: flex; justify-content: center; }
+
+  .avatar-ring {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-primary), var(--accent));
+    padding: 3px;
+  }
+
+  .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #1a1030, #0d0b14);
+  }
+
+  .avatar-initial {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--purple-glow), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sobre-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .sobre-text strong { color: var(--text-main); }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">ER.dev</div>
+  </nav>
+
+  <main>
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Embarque Digital • UNIT</div>
+        <h1 class="hero-name">
+          <span class="first">Elizabeth</span> 
+          <span class="last">Ribeiro</span>
+        </h1>
+        <p class="hero-role">Estudante de <span>Tecnologia</span> &amp; Dev em Formação</p>
+        <p class="hero-desc">
+          Construindo uma base sólida em engenharia de software através do programa Embarque Digital na UNIT. Focada em dominar tecnologias modernas e metodologias de mercado como Gitflow.
+        </p>
+        <div class="hero-btns">
+          <a href="https://github.com" target="_blank" class="btn-primary">Acessar Meu GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="sobre-grid">
+        <div class="sobre-avatar-wrap">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <span class="avatar-initial">ER</span>
+            </div>
+          </div>
+        </div>
+        <div class="sobre-text">
+          <p>Olá!Eu tenho <strong>19 anos</strong> e iniciei minha jornada no ecossistema tech recentemente. Como graduanda na UNIT pelo programa governamental <strong>Embarque Digital</strong>, sou imersa diariamente em desafios de programação e boas práticas de engenharia de software.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
